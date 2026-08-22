@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chroma — CSS Variable Themes</title>
+  <style>
+    :root {
+      --primary: #6d4aff;
+      --secondary: #ff4d8d;
+      --accent: #27d9a5;
+      --ink: #211a3b;
+      --muted: #736d8b;
+      --surface: #ffffff;
+      --page: #f5f3ff;
+      --line: #e5e0f3;
+      --glow: rgba(109, 74, 255, .24);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 8% 8%, color-mix(in srgb, var(--secondary) 16%, transparent), transparent 25rem),
+        radial-gradient(circle at 92% 20%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 27rem),
+        var(--page);
+      transition: background .45s ease, color .45s ease;
+    }
+
+    .container { width: min(1120px, calc(100% - 40px)); margin: auto; }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 24px 0;
+    }
+
+    .logo { font-size: 1.3rem; font-weight: 850; letter-spacing: -.06em; }
+    .logo span { color: var(--primary); }
+    .nav-links { display: flex; align-items: center; gap: 26px; font-size: .9rem; font-weight: 650; }
+    .nav-links a { color: var(--muted); text-decoration: none; }
+
+    .theme-button, .cta, .swatch {
+      border: 0;
+      cursor: pointer;
+      font: inherit;
+      transition: transform .2s ease, box-shadow .2s ease, background .35s ease;
+    }
+    .theme-button:hover, .cta:hover, .swatch:hover { transform: translateY(-2px); }
+
+    .theme-button {
+      padding: 10px 15px;
+      color: var(--primary);
+      font-weight: 750;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--primary) 11%, white);
+    }
+
+    .hero { display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: 54px; padding: 72px 0 98px; }
+    .eyebrow { color: var(--primary); font-size: .78rem; font-weight: 850; letter-spacing: .14em; text-transform: uppercase; }
+    h1 { margin: 15px 0 20px; max-width: 680px; font-size: clamp(3rem, 7vw, 5.8rem); line-height: .97; letter-spacing: -.075em; }
+    h1 em { color: var(--secondary); font-style: normal; }
+    .intro { max-width: 510px; color: var(--muted); font-size: 1.08rem; line-height: 1.7; }
+    .actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
+    .cta { padding: 14px 21px; color: white; border-radius: 12px; background: var(--primary); box-shadow: 0 12px 24px var(--glow); font-weight: 760; }
+    .text-link { align-self: center; color: var(--ink); font-size: .93rem; font-weight: 750; text-decoration: none; }
+
+    .palette-card {
+      position: relative;
+      overflow: hidden;
+      padding: 28px;
+      border: 1px solid rgba(255,255,255,.78);
+      border-radius: 26px;
+      background: rgba(255,255,255,.72);
+      box-shadow: 0 28px 60px rgba(36, 24, 79, .12);
+      backdrop-filter: blur(10px);
+    }
+    .palette-card::after { content: ""; position: absolute; inset: auto -45px -60px auto; width: 190px; height: 190px; border-radius: 50%; background: var(--accent); opacity: .2; filter: blur(12px); }
+    .card-title { margin: 0 0 7px; font-size: 1.2rem; }
+    .card-copy { margin: 0 0 22px; color: var(--muted); font-size: .9rem; }
+    .art { display: grid; grid-template-columns: 1.25fr .75fr; gap: 12px; height: 230px; }
+    .art div { min-height: 70px; border-radius: 18px; }
+    .color-primary { grid-row: span 2; background: linear-gradient(145deg, var(--primary), var(--secondary)); }
+    .color-secondary { background: var(--accent); }
+    .color-ink { background: var(--ink); }
+    .variable-list { display: grid; gap: 10px; margin-top: 23px; }
+    .variable { display: flex; justify-content: space-between; align-items: center; padding: 11px 13px; border-radius: 10px; color: var(--muted); background: color-mix(in srgb, var(--primary) 6%, white); font: 600 .76rem ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .dot { width: 13px; height: 13px; border-radius: 50%; background: var(--primary); }
+    .variable:nth-child(2) .dot { background: var(--secondary); }
+    .variable:nth-child(3) .dot { background: var(--accent); }
+
+    .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; padding-bottom: 68px; }
+    .feature { padding: 23px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); }
+    .feature-icon { display: grid; place-items: center; width: 38px; height: 38px; margin-bottom: 14px; border-radius: 11px; color: var(--primary); background: color-mix(in srgb, var(--primary) 12%, white); font-weight: 900; }
+    .feature h3 { margin: 0 0 7px; font-size: 1rem; }
+    .feature p { margin: 0; color: var(--muted); font-size: .88rem; line-height: 1.55; }
+
+    .switcher { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 21px 24px; margin-bottom: 54px; border-radius: 18px; color: white; background: var(--ink); }
+    .switcher h2 { margin: 0 0 4px; font-size: 1rem; }
+    .switcher p { margin: 0; color: #d5cfe8; font-size: .82rem; }
+    .swatches { display: flex; gap: 10px; }
+    .swatch { width: 35px; height: 35px; border: 3px solid rgba(255,255,255,.25); border-radius: 50%; }
+    .swatch.active { outline: 2px solid white; outline-offset: 3px; }
+    .violet { background: linear-gradient(135deg, #6d4aff, #ff4d8d); }
+    .ocean { background: linear-gradient(135deg, #1473e6, #02c9a5); }
+    .sunset { background: linear-gradient(135deg, #f04d40, #f7b733); }
+    .forest { background: linear-gradient(135deg, #147a5b, #9acc57); }
+
+    @media (max-width: 760px) {
+      .nav-links a { display: none; }
+      .hero { grid-template-columns: 1fr; padding: 42px 0 64px; gap: 38px; }
+      .features { grid-template-columns: 1fr; }
+      .switcher { align-items: flex-start; flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav>
+      <div class="logo">ch<span>r</span>oma.</div>
+      <div class="nav-links"><a href="#palette">Palette</a><a href="#features">Features</a><button class="theme-button" id="randomTheme">Surprise me</button></div>
+    </nav>
+
+    <main>
+      <section class="hero">
+        <div>
+          <div class="eyebrow">Design without limits</div>
+          <h1>Make every idea <em>more colorful.</em></h1>
+          <p class="intro">A small, vibrant landing page powered by CSS variables. Pick a palette and watch every part of the interface transform together.</p>
+          <div class="actions"><button class="cta" id="explore">Explore palettes</button><a class="text-link" href="#features">How it works →</a></div>
+        </div>
+        <aside class="palette-card" id="palette">
+          <h2 class="card-title">Your living palette</h2>
+          <p class="card-copy">One set of variables colors the entire experience.</p>
+          <div class="art"><div class="color-primary"></div><div class="color-secondary"></div><div class="color-ink"></div></div>
+          <div class="variable-list">
+            <div class="variable"><span>--primary</span><i class="dot"></i></div>
+            <div class="variable"><span>--secondary</span><i class="dot"></i></div>
+            <div class="variable"><span>--accent</span><i class="dot"></i></div>
+          </div>
+        </aside>
+      </section>
+
+      <section class="features" id="features">
+        <article class="feature"><div class="feature-icon">01</div><h3>CSS variables</h3><p>Colors live in one clear place at the top of the stylesheet.</p></article>
+        <article class="feature"><div class="feature-icon">02</div><h3>Instant themes</h3><p>Update a few values and buttons, gradients, and surfaces follow.</p></article>
+        <article class="feature"><div class="feature-icon">03</div><h3>Built to play</h3><p>Use the palette controls below to see custom properties in action.</p></article>
+      </section>
+
+      <section class="switcher">
+        <div><h2>Choose your color story</h2><p>Each swatch updates the CSS custom properties.</p></div>
+        <div class="swatches" aria-label="Color themes">
+          <button class="swatch violet active" data-theme="violet" aria-label="Violet theme"></button>
+          <button class="swatch ocean" data-theme="ocean" aria-label="Ocean theme"></button>
+          <button class="swatch sunset" data-theme="sunset" aria-label="Sunset theme"></button>
+          <button class="swatch forest" data-theme="forest" aria-label="Forest theme"></button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const themes = {
+      violet: { primary: '#6d4aff', secondary: '#ff4d8d', accent: '#27d9a5', ink: '#211a3b', muted: '#736d8b', surface: '#ffffff', page: '#f5f3ff', line: '#e5e0f3', glow: 'rgba(109, 74, 255, .24)' },
+      ocean: { primary: '#1473e6', secondary: '#7655e8', accent: '#02c9a5', ink: '#102a43', muted: '#61758a', surface: '#ffffff', page: '#eff8ff', line: '#d8e8f5', glow: 'rgba(20, 115, 230, .24)' },
+      sunset: { primary: '#e85745', secondary: '#f29f2d', accent: '#e0477a', ink: '#3d2523', muted: '#836863', surface: '#fffdf9', page: '#fff5eb', line: '#f3dfd0', glow: 'rgba(232, 87, 69, .24)' },
+      forest: { primary: '#147a5b', secondary: '#3e9b6c', accent: '#9acc57', ink: '#18352a', muted: '#65796c', surface: '#fbfef9', page: '#f2f8ec', line: '#dfead7', glow: 'rgba(20, 122, 91, .24)' }
+    };
+    const root = document.documentElement;
+    const swatches = [...document.querySelectorAll('.swatch')];
+    function applyTheme(name) {
+      Object.entries(themes[name]).forEach(([key, value]) => root.style.setProperty(`--${key}`, value));
+      swatches.forEach(button => button.classList.toggle('active', button.dataset.theme === name));
+    }
+    swatches.forEach(button => button.addEventListener('click', () => applyTheme(button.dataset.theme)));
+    document.getElementById('randomTheme').addEventListener('click', () => applyTheme(Object.keys(themes)[Math.floor(Math.random() * 4)]));
+    document.getElementById('explore').addEventListener('click', () => document.querySelector('.switcher').scrollIntoView({ behavior: 'smooth' }));
+  </script>
+</body>
+</html>
